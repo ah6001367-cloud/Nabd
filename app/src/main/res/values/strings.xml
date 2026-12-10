@@ -1,0 +1,66 @@
+<resources>
+    <string name="app_name">نبض</string>
+
+    <!-- Navigation -->
+    <string name="nav_overview">الرئيسية</string>
+    <string name="nav_counseling">إرشاد واتساب</string>
+    <string name="nav_safety">التداخلات</string>
+    <string name="nav_chronic">المزمن</string>
+    <string name="nav_huddle">معايير UHI</string>
+
+    <!-- Overview -->
+    <string name="overview_badge">الهيئة العامة للرعاية الصحية بالإسماعيلية • UHI &amp; GAHAR</string>
+    <string name="overview_hero_title">نبض.. رعاية صيدلانية بمعايير الاعتماد</string>
+    <string name="overview_hero_subtitle">منصة إكلينيكية للفرع متوافقة مع شروط صرف التأمين الصحي الشامل (UHI) ومعايير GAHAR — إرشاد عبر واتساب، موسوعة التداخلات الدوائية، ومتابعة المزمن</string>
+    <string name="overview_cta_counseling">إنشاء بطاقة إرشاد وإرسالها واتساب</string>
+    <string name="overview_cta_safety">موسوعة التداخلات الدوائية الشهيرة</string>
+    <string name="overview_manager_pitch_title">لماذا ترفع «نبض» مؤشرات الجودة والاعتماد بالفرع؟</string>
+    <string name="overview_sync_title">مزامنة بيانات الفرع عبر Google</string>
+    <string name="overview_sync_desc">سجّل دخولك بحساب Google لحفظ سجلات المتابعة وبطاقات الإرشاد على السحابة</string>
+    <string name="auth_sign_in_google">ربط حساب Google للمزامنة</string>
+    <string name="auth_sign_out">تسجيل الخروج</string>
+    <string name="auth_error_missing_config">إعدادات تسجيل الدخول غير مكتملة. حاول لاحقاً.</string>
+    <string name="auth_error_unexpected_cred">نوع حساب غير مدعوم. يرجى استخدام حساب Google.</string>
+    <string name="auth_error_generic">تعذر إتمام تسجيل الدخول. حاول مرة أخرى.</string>
+
+    <!-- Patient Counseling Card Generator -->
+    <string name="counseling_title">بطاقة إرشاد المنتفع وإرسال واتساب</string>
+    <string name="counseling_subtitle">أدخل الأدوية بالاسم العلمي أو التجاري ورقم واتساب المريض لإعداد بطاقة جرعات متوافقة مع GAHAR وإرسالها مباشرة</string>
+    <string name="counseling_meds_label">الأدوية المصروفة (الاسم العلمي INN أو التجاري)</string>
+    <string name="counseling_meds_placeholder">مثال: أموكسيسيلين/كلافولانيك 1 جم + باراسيتامول + فيتامين د</string>
+    <string name="counseling_profile_label">بيانات الحالة الإكلينيكية (اختياري)</string>
+    <string name="counseling_profile_placeholder">مثال: منتفع سكري وضغط، كبار سن، أو حامل…</string>
+    <string name="counseling_phone_label">رقم واتساب المريض (مثال: 01012345678)</string>
+    <string name="counseling_phone_placeholder">010xxxxxxxx (يُضاف كود مصر +20 تلقائياً)</string>
+    <string name="counseling_generate_btn">إنشاء بطاقة الإرشاد الذكية</string>
+    <string name="counseling_generating">جارٍ إعداد خطة الجرعات وفق معايير GAHAR…</string>
+    <string name="counseling_whatsapp_btn">إرسال مباشر على واتساب المريض</string>
+    <string name="counseling_share_btn">مشاركة عبر تطبيق آخر</string>
+    <string name="counseling_saved_title">البطاقات المحفوظة مؤخراً</string>
+
+    <!-- Drug Interaction & Safety Check -->
+    <string name="safety_title">موسوعة التداخلات والأمان الدوائي</string>
+    <string name="safety_subtitle">قاعدة شاملة لأشهر الأدوية وتداخلاتها الدوائية بالاسم العلمي والتجاري + فحص فوري بالذكاء الاصطناعي</string>
+    <string name="safety_input_label">الأدوية أو الحالة المزمنة + الدواء المطلوب فحصه</string>
+    <string name="safety_input_placeholder">مثال: مريض يأخذ وارفارين (ماريفان) ويطلب مسكن إيبوبروفين…</string>
+    <string name="safety_check_btn">فحص الأمان الدوائي بالذكاء الاصطناعي</string>
+    <string name="safety_checking">جارٍ تحليل التداخلات والبدائل الآمنة وفق UHI…</string>
+    <string name="medical_disclaimer">تنبيه مهني: هذه الأداة تدعم الممارسة الصيدلانية الإكلينيكية ومعايير GAHAR ولا تغني عن المراجع الدوائية المعتمدة أو قرار الطبيب المعالج.</string>
+
+    <!-- Chronic Care Follow-up -->
+    <string name="chronic_title">متابعة منتفعي الأمراض المزمنة</string>
+    <string name="chronic_subtitle">متابعة دورية شهرية متوافقة مع دورة صرف UHI (كل 30 يوماً) وتذكير مهذب عبر واتساب قبل نفاد الجرعة</string>
+    <string name="chronic_add_btn">إضافة حالة متابعة</string>
+    <string name="chronic_whatsapp_followup">واتساب المريض</string>
+
+    <!-- UHI Standards & Daily Team Huddle -->
+    <string name="huddle_title">معايير UHI / GAHAR وتدريب الفريق</string>
+    <string name="huddle_subtitle">ضوابط الصرف بالهيئة العامة للرعاية الصحية بالإسماعيلية + جرعة تدريبية يومية لصيادلة الفرع</string>
+    <string name="huddle_generate_ai">توليد حالة تدريبية متوافقة مع UHI بالذكاء الاصطناعي</string>
+    <string name="huddle_generating">جارٍ إعداد حالة كاونتر عملية وفق معايير GAHAR…</string>
+
+    <!-- Common -->
+    <string name="cancel">إلغاء</string>
+    <string name="save">حفظ</string>
+    <string name="cd_pharmacy_hero">رسم توضيحي لمنصة نبض للرعاية الصيدلانية</string>
+</resources>

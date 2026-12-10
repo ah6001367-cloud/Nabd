@@ -1,0 +1,130 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- GLOBAL HARDENED PRIMITIVES ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidConditionTag(tag) {
+      return tag is string && tag in ['HYPERTENSION', 'DIABETES', 'THYROID', 'ASTHMA', 'VITAMINS', 'OTHER'];
+    }
+
+    function isValidAdherenceStatus(status) {
+      return status is string && status in ['ON_TRACK', 'REMINDER_DUE', 'OVERDUE'];
+    }
+
+    // --- ENTITY VALIDATION BLUEPRINTS ---
+    function isValidCareCase(data, expectedUid) {
+      return data.userId is string && data.userId == expectedUid && isValidId(data.userId) &&
+             data.patientLabel is string && data.patientLabel.size() >= 2 && data.patientLabel.size() <= 50 &&
+             (!('patientPhone' in data) || (data.patientPhone is string && data.patientPhone.size() <= 25)) &&
+             isValidConditionTag(data.conditionTag) &&
+             data.medicationsSummary is string && data.medicationsSummary.size() >= 2 && data.medicationsSummary.size() <= 240 &&
+             isValidAdherenceStatus(data.adherenceStatus) &&
+             data.daysUntilFollowUp is int && data.daysUntilFollowUp >= -30 && data.daysUntilFollowUp <= 180 &&
+             data.pharmacistNote is string && data.pharmacistNote.size() <= 400 &&
+             data.followUpCount is int && data.followUpCount >= 0 && data.followUpCount <= 5000 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidCounselingCard(data, expectedUid) {
+      return data.userId is string && data.userId == expectedUid && isValidId(data.userId) &&
+             data.title is string && data.title.size() >= 2 && data.title.size() <= 140 &&
+             data.medicationsInput is string && data.medicationsInput.size() >= 2 && data.medicationsInput.size() <= 400 &&
+             data.patientContext is string && data.patientContext.size() <= 250 &&
+             data.goldenTip is string && data.goldenTip.size() <= 400 &&
+             data.redFlagWarning is string && data.redFlagWarning.size() <= 400 &&
+             data.scheduleItems is list && data.scheduleItems.size() >= 1 && data.scheduleItems.size() <= 10 &&
+             data.scheduleItems[0] is map &&
+             data.warnings is list && data.warnings.size() <= 10 &&
+             (data.warnings.size() == 0 || data.warnings[0] is string) &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    // --- /users/{userId}/careCases/{caseId} ---
+    match /users/{userId}/careCases/{caseId} {
+      allow get: if isOwner(userId) && isValidId(userId) && isValidId(caseId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidId(caseId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'patientLabel', 'conditionTag', 'medicationsSummary',
+                         'adherenceStatus', 'daysUntilFollowUp', 'pharmacistNote',
+                         'followUpCount', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'patientLabel', 'patientPhone', 'conditionTag', 'medicationsSummary',
+                         'adherenceStatus', 'daysUntilFollowUp', 'pharmacistNote',
+                         'followUpCount', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidCareCase(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidId(caseId) &&
+                       isValidCareCase(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         // Action 1: Log follow-up check-in & update adherence
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'adherenceStatus', 'daysUntilFollowUp', 'followUpCount', 'pharmacistNote', 'updatedAt'
+                         ]) ||
+                         // Action 2: Edit case details
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'patientLabel', 'patientPhone', 'conditionTag', 'medicationsSummary', 'pharmacistNote', 'updatedAt'
+                         ])
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(userId) && isValidId(caseId);
+    }
+
+    // --- /users/{userId}/counselingCards/{cardId} ---
+    match /users/{userId}/counselingCards/{cardId} {
+      allow get: if isOwner(userId) && isValidId(userId) && isValidId(cardId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidId(cardId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'title', 'medicationsInput', 'patientContext',
+                         'goldenTip', 'redFlagWarning', 'scheduleItems', 'warnings', 'createdAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'title', 'medicationsInput', 'patientContext',
+                         'goldenTip', 'redFlagWarning', 'scheduleItems', 'warnings', 'createdAt'
+                       ]) &&
+                       isValidCounselingCard(incoming(), userId);
+
+      allow update: if false;
+      allow delete: if isOwner(userId) && isValidId(userId) && isValidId(cardId);
+    }
+  }
+}

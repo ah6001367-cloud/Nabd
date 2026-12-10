@@ -1,0 +1,136 @@
+{
+  "entities": {
+    "ChronicCareCase": {
+      "title": "ChronicCareCase",
+      "description": "Anonymized chronic care patient follow-up record managed by the pharmacist.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated pharmacist UID matching parent userId."
+        },
+        "patientLabel": {
+          "type": "string",
+          "description": "Short first name or case code (2 to 50 chars)."
+        },
+        "patientPhone": {
+          "type": "string",
+          "description": "Optional WhatsApp phone number for patient follow-up messaging (0 to 25 chars)."
+        },
+        "conditionTag": {
+          "type": "string",
+          "enum": ["HYPERTENSION", "DIABETES", "THYROID", "ASTHMA", "VITAMINS", "OTHER"],
+          "description": "Chronic condition category."
+        },
+        "medicationsSummary": {
+          "type": "string",
+          "description": "Short summary of chronic medications (2 to 240 chars)."
+        },
+        "adherenceStatus": {
+          "type": "string",
+          "enum": ["ON_TRACK", "REMINDER_DUE", "OVERDUE"],
+          "description": "Current adherence and refill follow-up status."
+        },
+        "daysUntilFollowUp": {
+          "type": "integer",
+          "description": "Estimated days remaining until next refill/counseling check-in (-30 to 180)."
+        },
+        "pharmacistNote": {
+          "type": "string",
+          "description": "Optional clinical counseling note (0 to 400 chars)."
+        },
+        "followUpCount": {
+          "type": "integer",
+          "description": "Number of completed follow-up touches."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "patientLabel",
+        "conditionTag",
+        "medicationsSummary",
+        "adherenceStatus",
+        "daysUntilFollowUp",
+        "pharmacistNote",
+        "followUpCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedCounselingCard": {
+      "title": "SavedCounselingCard",
+      "description": "AI-generated patient counseling & dosage schedule card saved by the pharmacist.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated pharmacist UID matching parent userId."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short Arabic counseling plan title."
+        },
+        "medicationsInput": {
+          "type": "string",
+          "description": "Medications entered by the pharmacist."
+        },
+        "patientContext": {
+          "type": "string",
+          "description": "Patient context notes (e.g., diabetic, elderly)."
+        },
+        "goldenTip": {
+          "type": "string",
+          "description": "Primary adherence tip for the patient."
+        },
+        "redFlagWarning": {
+          "type": "string",
+          "description": "When the patient should contact a doctor."
+        },
+        "scheduleItems": {
+          "type": "array",
+          "description": "Native list of structured schedule step maps (1 to 10 items)."
+        },
+        "warnings": {
+          "type": "array",
+          "description": "Native list of food/drug interaction warning strings (0 to 10 items)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "medicationsInput",
+        "patientContext",
+        "goldenTip",
+        "redFlagWarning",
+        "scheduleItems",
+        "warnings",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/careCases/{caseId}": {
+      "schema": { "$ref": "#/entities/ChronicCareCase" },
+      "description": "Pharmacist's chronic care follow-up records, strictly owner-isolated."
+    },
+    "/users/{userId}/counselingCards/{cardId}": {
+      "schema": { "$ref": "#/entities/SavedCounselingCard" },
+      "description": "Pharmacist's saved patient counseling cards, strictly owner-isolated."
+    }
+  }
+}
